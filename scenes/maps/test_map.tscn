@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dd4arc5ijpweb"]
+
+[ext_resource type="PackedScene" uid="uid://d4gwl7nsxaldi" path="res://scenes/creatures/Orc.tscn" id="2_38prr"]
+[ext_resource type="PackedScene" uid="uid://dyakf1kb41jmg" path="res://scenes/player/player.tscn" id="3_a3b3n"]
+
+[node name="Node2D" type="Node2D" unique_id=1880889749]
+
+[node name="Orc" parent="." unique_id=376637044 instance=ExtResource("2_38prr")]
+position = Vector2(41, -1)
+
+[node name="Player" parent="." unique_id=682692686 instance=ExtResource("3_a3b3n")]

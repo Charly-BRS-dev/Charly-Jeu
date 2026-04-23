@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://dyakf1kb41jmg"]
+
+[ext_resource type="Script" uid="uid://cpyl0hitur2j0" path="res://scripts/player.gd" id="1_5gtgg"]
+[ext_resource type="SpriteFrames" uid="uid://b3x2mqogxsmkh" path="res://assets/animations/creatures/player_spriteframes.tres" id="2_dovo2"]
+[ext_resource type="Resource" uid="uid://3bvjddf8nr0c" path="res://data/creatures/player_data.tres" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://c4l8aydoxm0yh" path="res://scripts/camera_follow.gd" id="4_lvxji"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qek5x"]
+size = Vector2(7, 7)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5gtgg"]
+
+[node name="Player" type="CharacterBody2D" unique_id=682692686]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_5gtgg")
+creature_data = ExtResource("2_gmlin")
+move_speed = 50.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=558756262]
+sprite_frames = ExtResource("2_dovo2")
+animation = &"Idle_DR"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=123605011]
+zoom = Vector2(8, 8)
+script = ExtResource("4_lvxji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1323545323]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_qek5x")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1320254966]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AttackHitbox" unique_id=257559741]
+polygon = PackedVector2Array(-10, 0, -4, 0, -4, 0, 0, 0, 0, 0, 0, 3, 0, 7, -5, 7, -10, 5)
+
+[node name="ChargedHitbox" type="Area2D" parent="." unique_id=1874468321]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChargedHitbox" unique_id=1954015476]
+shape = SubResource("CircleShape2D_5gtgg")
+debug_color = Color(0, 0.96862745, 0, 0.41960785)

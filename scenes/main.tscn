@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://ciaqdpjaa163w"]
+
+[ext_resource type="PackedScene" uid="uid://bbycv17kvia63" path="res://scenes/maps/map.tscn" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://ccwam0cc7oncx" path="res://scenes/heros/barbare.tscn" id="1_o6xl0"]
+[ext_resource type="Script" uid="uid://ipqiv3jkckl" path="res://scripts/game/wave_manager.gd" id="3_tefeu"]
+[ext_resource type="PackedScene" uid="uid://d4gwl7nsxaldi" path="res://scenes/creatures/Orc.tscn" id="4_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://hbcg6qio1fju" path="res://assets/sprites/ui/Classic_Minifantasy_UI/_Classic_UI.png" id="5_tbgi4"]
+[ext_resource type="Script" uid="uid://comq8btnwsv2y" path="res://scripts/ui/ui.gd" id="5_tefeu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbgi4"]
+atlas = ExtResource("5_tbgi4")
+region = Rect2(817, 595, 46, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tefeu"]
+atlas = ExtResource("5_tbgi4")
+region = Rect2(341, 742, 38, 3)
+
+[node name="Main" type="Node2D" unique_id=1441709793]
+
+[node name="Map" parent="." unique_id=463405981 instance=ExtResource("1_jyhfs")]
+position = Vector2(8, 0)
+
+[node name="EnemySpawns" type="Node" parent="." unique_id=428025992]
+
+[node name="Marker2D" type="Marker2D" parent="EnemySpawns" unique_id=1019066663]
+position = Vector2(337, -1)
+
+[node name="WaveManager" type="Node" parent="." unique_id=1880559900]
+script = ExtResource("3_tefeu")
+enemy_scene = ExtResource("4_o6xl0")
+spawn_root = NodePath("../EnemySpawns")
+game_manager_path = NodePath("../GameManager")
+
+[node name="GameManager" type="Node" parent="." unique_id=1046061860]
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1423499594]
+script = ExtResource("5_tefeu")
+player_path = NodePath("../Barbare")
+wave_manager_path = NodePath("../WaveManager")
+
+[node name="HPBar" type="Control" parent="UI" unique_id=951023484]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 539.0
+offset_right = 408.0
+offset_bottom = 619.0
+
+[node name="BarBackground" type="TextureRect" parent="UI/HPBar" unique_id=1958832640]
+clip_contents = true
+custom_minimum_size = Vector2(3, 0)
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 80.0
+texture = SubResource("AtlasTexture_tbgi4")
+
+[node name="BarFill" type="TextureRect" parent="UI/HPBar" unique_id=1435220483]
+clip_contents = true
+layout_mode = 0
+offset_left = 35.0
+offset_top = 28.0
+offset_right = 360.0
+offset_bottom = 54.0
+texture = SubResource("AtlasTexture_tefeu")
+
+[node name="HPLabel" type="Label" parent="UI/HPBar" unique_id=1815981096]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 80.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="UI" unique_id=1572156262]
+offset_left = 1077.0
+offset_top = 5.0
+offset_right = 1147.0
+offset_bottom = 45.0
+
+[node name="Barbare" parent="." unique_id=1615430906 instance=ExtResource("1_o6xl0")]
+position = Vector2(396, 4)

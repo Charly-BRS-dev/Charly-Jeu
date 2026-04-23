@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://d4gwl7nsxaldi"]
+
+[ext_resource type="Script" uid="uid://cx621l427no6b" path="res://scripts/orc.gd" id="1_1gjhd"]
+[ext_resource type="Resource" uid="uid://bts7phkai1mw4" path="res://data/creatures/orc_data.tres" id="2_i6jhs"]
+[ext_resource type="SpriteFrames" uid="uid://dojhjq676aj7n" path="res://assets/animations/creatures/orc_spriteframes.tres" id="2_uvidv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6jhs"]
+size = Vector2(8, 8)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3o7ux"]
+
+[node name="Orc" type="CharacterBody2D" unique_id=376637044]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_1gjhd")
+attack_range = 10.0
+attack_cooldown = 3.0
+use_charged_attack = true
+creature_data = ExtResource("2_i6jhs")
+move_speed = 50.0
+max_hp = 30
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=661831931]
+sprite_frames = ExtResource("2_uvidv")
+animation = &"Attack_DL"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=113752581]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_i6jhs")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=12614706]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AttackHitbox" unique_id=2109627343]
+polygon = PackedVector2Array(-10, 0, -4, 0, -4, 0, 0, 0, 0, 0, 0, 3, 0, 7, -5, 7, -10, 5)
+
+[node name="ChargedHitbox" type="Area2D" parent="." unique_id=1430016121]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChargedHitbox" unique_id=802519876]
+shape = SubResource("CircleShape2D_3o7ux")
+debug_color = Color(0, 0.96862745, 0, 0.41960785)

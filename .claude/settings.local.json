@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py --version)",
+      "Bash(cd /tmp)",
+      "Bash(cp \"C:/Users/Charl/Downloads/GameDesignDocument.docx\" .)",
+      "Bash(unzip -p GameDesignDocument.docx word/document.xml)",
+      "Read(//c/Users/Charl/AppData/Roaming/Claude/local-agent-mode-sessions/skills-plugin/57be52a2-61e4-4255-8780-80a92fc948e3/929e704b-e4e5-4bc2-8140-4d848ef698dc/skills/docx/**)",
+      "Bash(python scripts/office/unpack.py \"C:\\\\Users\\\\Charl\\\\Downloads\\\\GameDesignDocument.docx\" /tmp/gdd_unpacked/)",
+      "Bash(pandoc \"C:\\\\Users\\\\Charl\\\\Downloads\\\\GameDesignDocument.docx\" -o /tmp/gdd_output.md)",
+      "Read(//tmp/**)",
+      "Read(//c/Users/Charl/Downloads/**)",
+      "Bash(python3 -c \":*)"
+    ]
+  }
+}

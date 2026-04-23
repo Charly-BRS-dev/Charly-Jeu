@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ccwam0cc7oncx"]
+
+[ext_resource type="Script" uid="uid://keoy0ksh4kf5" path="res://scripts/barbare.gd" id="1_scr01"]
+[ext_resource type="SpriteFrames" uid="uid://b24nncocduo0o" path="res://assets/animations/player/babarian_sprite_frames.tres" id="2_06425"]
+[ext_resource type="Resource" uid="uid://dbarb4r3dat4t" path="res://data/creatures/barbare_data.tres" id="3_dat01"]
+[ext_resource type="Script" uid="uid://c4l8aydoxm0yh" path="res://scripts/camera_follow.gd" id="4_cam01"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tb000"]
+size = Vector2(11, 12.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_chg01"]
+radius = 12.0
+
+[node name="Barbare" type="CharacterBody2D" unique_id=1615430906]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_scr01")
+creature_data = ExtResource("3_dat01")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1969483567]
+sprite_frames = ExtResource("2_06425")
+animation = &"idle"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1615430907]
+zoom = Vector2(8, 8)
+script = ExtResource("4_cam01")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1521577253]
+position = Vector2(-0.5, -3)
+shape = SubResource("RectangleShape2D_tb000")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=1615430908]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AttackHitbox" unique_id=1615430909]
+polygon = PackedVector2Array(-12, 0, -5, 0, 0, 0, 0, 4, 0, 9, -6, 9, -12, 6)
+
+[node name="ChargedHitbox" type="Area2D" parent="." unique_id=1615430910]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ChargedHitbox" unique_id=1615430911]
+shape = SubResource("CircleShape2D_chg01")
+debug_color = Color(0, 0.96862745, 0, 0.41960785)

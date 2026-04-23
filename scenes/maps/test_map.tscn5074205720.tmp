@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dd4arc5ijpweb"]
+
+[ext_resource type="Script" uid="uid://cpyl0hitur2j0" path="res://scenes/player/player.gd" id="1_o3n0h"]
+[ext_resource type="PackedScene" uid="uid://b4ej42pw248dx" path="res://scenes/creatures/Creature.tscn" id="2_38prr"]
+[ext_resource type="PackedScene" uid="uid://dyakf1kb41jmg" path="res://scenes/player/player.tscn" id="3_a3b3n"]
+
+[node name="TestMap" type="Node2D" unique_id=1854976596]
+script = ExtResource("1_o3n0h")
+move_speed = null
+
+[node name="Creature" parent="." unique_id=103694911 instance=ExtResource("2_38prr")]
+
+[node name="Player" parent="." unique_id=329878059 instance=ExtResource("3_a3b3n")]
+script = ExtResource("1_o3n0h")
+move_speed = null
